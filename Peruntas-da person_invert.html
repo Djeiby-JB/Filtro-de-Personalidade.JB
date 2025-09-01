@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quem você Definitivamente NÃO é - Filtro de Personalidade Invertido🎭</title>
+  <style>
+    body {
+      background-color: #030129;
+      color: #eee;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 2rem;
+      margin: 0 auto;
+    }
+    .pergunta {
+        background:linear-gradient(#41037f,#6e4012, #104348);
+        margin-bottom: 1rem;
+      border: 1px solid #4f009e;
+      border-radius: 15px;
+      padding: 0.1rem;
+      box-shadow: 0 0 10px #000;
+      transition: transform 0.2s;
+      margin-bottom: 45px;
+      font-size: 1.1rem;
+          margin-bottom: 10px;
+          text-align: center;
+          font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+          
+   
+    }
+    .pergunta:hover {
+      transform: scale(1.01);
+      border-color:  #a200ff;
+    }
+    h2 {
+      color: rgba(rgba(49, 8, 138, 0.842), alpha);
+    }
+    .opcao {
+      background-color:#000000;
+      border: 1px solid #420561;
+      border-radius: 7px;
+      padding: 8px 4px;
+      margin-top: 0.4rem;
+      cursor: pointer;
+      transition: all 0.4s;
+    }
+    .opcao:hover {
+      background-color:#0c0123 ;
+    }
+    .opcao.selecionada {
+        border-color: #720696;
+          background:linear-gradient(#000000a2,#3e094c,#000000d1);
+           }
+           
+
+    .marca {
+      text-align: center;
+      margin-top: 3rem;
+      
+      text-align: center;
+          margin-top: 40px;
+          font-size: 13px;
+          color: #00eeff;
+
+    }
+
+    .container {
+          max-width: 550px;
+          margin: 0 auto;
+          background:linear-gradient(#5f2c0c, #300749, #600ea3,#622401);
+          border-radius: 45px;
+          padding: 15px;
+          box-shadow: 0 0 20px rgba(116, 112, 9, 0.1);
+          animation: aparecer 0.8s ease-in-out;
+          
+        }
+    
+        h1 {
+            background:linear-gradient( #232627,#c01dfb ,#2d3032);
+          margin-bottom: 15px;
+          text-align: center;
+          border-radius: 15px;
+          
+          font-size: 27px;
+          text-size-adjust: 2rem;
+          color: #000000;
+        }
+
+        p{
+   text-align: center;
+   font-size: 15PX;
+        }
+        
+        button {
+            margin-top: 5px;
+          padding: 12px 30px;
+          background: linear-gradient(90deg,#1e2022, #82481e, #292a2e); 
+          color: #fff;
+          font-weight: bold;
+          border: 1px solid #ce64ff;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: 0.2s;
+        }
+        button:hover{
+            background: linear-gradient(#3f01a2,#1e1717,#14036f);
+          border: 2px solid #9a9a9a;
+
+        }
+    
+        
+        
+        @keyframes aparecer {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+    
+  </style>
+   
+</head>
+<body>
+  <div class="container">
+    <h1>Descubra quem você não é</h1>
+    <p><B>O Inverso também revela quem somos !</B></p>
+    <div id="perguntas"></div>
+    <button onclick="gerarResultado()">Descobrir</button>
+    <div class="marca">© JB.evolution</div>
+  </div>
+
+  <script>
+    const perguntasInversas = [
+
+
+
+    {texto: "Como você reagiria ao caos total?",opcoes: ["Ficaria calmo e resolveria","Pânico absoluto","Faria piada"]},
+    {texto: "Se você fosse criticado injustamente...",opcoes: ["Refletiria antes de responder","Atacaria de volta","Ficaria em silêncio"]},  
+    {texto: "O que você mais evita mostrar?",opcoes: ["Medo","Raiva","Afeto",]},
+    { texto: "O que você mais evita ser?", opcoes: ["Caótico", "Responsável", "Honesto"] }, 
+    { texto: "O que você faz quando está errado?", opcoes: ["Nega até o fim", "Desvia o assunto", "Culpa os outros"] },
+{ texto: "Quando alguém precisa de ajuda, você...", opcoes: ["Ignora", "Se aproveita", "Finge não ver"] }, 
+{ texto: "Como você lida com críticas?", opcoes: ["Ataca de volta", "Se vitimiza", "Finge que não ouviu"] },
+{ texto: "O que mais te incomoda nos outros?", opcoes: ["Sinceridade", "Empatia", "Determinação"] }, 
+{ texto: "Se você fosse um líder, como agiria?", opcoes: ["Autoritário", "Manipulador", "Indiferente"] }, 
+{ texto: "Qual dessas palavras mais te representa em um mau dia?", opcoes: ["Arrogância", "Preguiça", "Indiferença"] }, 
+{ texto: "Você prefere ser lembrado como alguém...", opcoes: ["Temido", "Controlador", "Inacessível"] }, 
+{ texto: "Na dúvida, você...", opcoes: ["Faz o pior", "Não age", "Sabota os outros"] }, 
+
+{ texto: "O que você costuma esconder?", opcoes: ["Vulnerabilidades", "Erros", "Intenções reais"] },
+{ texto: "Você costuma manipular os outros para benefício próprio?",opcoes: ["Claro, se for necessário.", "Depende da situação.", "Não, isso é errado."]},
+  {texto: "Como você reage ao sucesso alheio?",opcoes: ["Invejo em silêncio.", "Fico neutro.", "Admiro e aprendo."]},
+  {texto: "Você já mentiu para parecer alguém melhor?",opcoes: ["Sim, várias vezes.", "Às vezes, sim.", "Não, sou autêntico."]},
+  {texto: "Quando algo dá errado, você…",opcoes: ["Culpa os outros.", "Finge que não foi com você.", "Assume a responsabilidade."]},
+  {texto: "Você respeita limites dos outros?",opcoes: ["Não, faço o que quero.", "Depende do meu humor.", "Sim, sempre."]},
+    { texto: "Você finge sentimentos para ganhar algo?",opcoes: ["Sim, funciona.", "Às vezes é preciso.", "Jamais."]},
+  {texto: "Você já usou alguém como escada?",opcoes: ["Sim, é necessário.", "Talvez sem perceber.", "Nunca."]},
+  {texto: "Você prefere dominar ou colaborar?",opcoes: ["Dominar.", "Depende da vantagem.", "Colaborar."]},
+  {texto: "Você sente culpa com facilidade?",opcoes: ["Não sinto nada.", "Só se for grave.", "Sim, sou sensível."]},
+  {texto: "Você costuma manipular os outros para benefício próprio?",opcoes: ["Claro, se for necessário.", "Depende da situação.", "Não, isso é errado."]},
+  {texto: "Como você reage ao sucesso alheio?",opcoes: ["Invejo em silêncio.", "Fico neutro.", "Admiro e aprendo."]},
+  {texto: "Você já mentiu para parecer alguém melhor?",opcoes: ["Sim, várias vezes.", "Às vezes, sim.", "Não, sou autêntico."]},
+  {texto: "Quando algo dá errado, você…",opcoes: ["Culpa os outros.", "Finge que não foi com você.", "Assume a responsabilidade."]},
+  {texto: "Você respeita limites dos outros?",opcoes: ["Não, faço o que quero.", "Depende do meu humor.", "Sim, sempre."]},
+  {texto: "Se alguém te critica, você…",opcoes: ["Ataca de volta.", "Ignora com orgulho.", "Reflete e melhora."]},
+  {texto: "Você finge sentimentos para ganhar algo?",opcoes: ["Sim, funciona.", "Às vezes é preciso.", "Jamais."]},
+  {texto: "Você prefere dominar ou colaborar?",opcoes: ["Dominar.", "Depende da vantagem.", "Colaborar."]},
+    {texto: "Você se esconde quando...",opcoes: ["As emoções apertam", "Os outros te encaram", "A verdade vem à tona"]},
+    {texto: "O que te parece mais assustador?",opcoes: ["Ser vulnerável", "Não ser lembrado", "Não ter controle"]},
+    {texto: "Você jamais aceitaria ser visto como...",opcoes: ["Fraco", "Dependente", "Comum"]},
+    {texto: "Você evita mostrar...",opcoes: ["Insegurança", "Necessidade", "Bondade"]},
+    {texto: "Você não consegue entender pessoas que são...",opcoes: ["Muito abertas", "Sempre otimistas", "Extremamente confiantes"]},
+    {texto: "Você jamais se renderia a...",opcoes: ["Um pedido de perdão", "Um olhar sincero", "Um abraço"]},
+    {texto: "Qual dessas frases te incomoda mais?",opcoes: ["Você mudou", "Você precisa de ajuda", "Você também erra"]},
+    {texto: "Você sente desconforto quando alguém te...",opcoes: ["Elogia", "Confronta", "Admira"]},
+    {texto: "Você se sente deslocado quando está entre...",opcoes: ["Gente muito livre", "Gente muito certa", "Gente muito feliz"]},
+    {texto: "Qual dessas atitudes mais te incomoda?",opcoes: ["Indiferença constante", "Arrogância silenciosa", "Obediência cega"]},
+    {texto: "O que você menos entende nas pessoas?",opcoes: ["Quem finge ser o que não é", "Quem segue a multidão", "Quem não sente nada"]},
+    {texto: "Se você fosse o oposto de si mesmo, você seria...",opcoes: ["Conformado", "Frio", "Manipulador"]},
+      {texto:"Você se considera manipulador?", opcoes:["Às vezes uso artifícios","Na medida do necessário","Não, jamais"]},
+    {texto:"Você já fingiu sentimento para ganhar vantagem?", opcoes:["Frequentemente","Algumas vezes","Nunca"]},
+    {texto:"Quando enfrenta crítica, você:", opcoes:["Ataca de volta","Ignora com orgulho","Reflete e muda"]},
+    {texto:"Você já passou por cima de alguém?", opcoes:["Sim para avançar","Talvez sem perceber","Nunca"]},
+    {texto:"Se alguém falha, você tende a:", opcoes:["Julgar duramente","Ser indiferente","Oferecer ajuda"]},
+    {texto:"Você evita assumir erros por:", opcoes:["Imagem","Medo","Orgulho"]},
+    {texto:"Já usou mentira para proteger imagem?", opcoes:["Sim","Depende","Não"]},
+    {texto:"Você valoriza mais:", opcoes:["Vantagem pessoal","Aparência","Praticidade"]},
+    {texto:"Você tende a seguir pessoas influentes por:", opcoes:["Ganhos","Segurança","Nada disso"]},
+    {texto:"Seu comportamento em grupo é:", opcoes:["Dominante","Discreto","Cooperativo"]},
+    {texto:"Você esconde inseguranças com:", opcoes:["Arrogância","Humor","Isolamento"]},
+    {texto:"Você acha que a verdade sempre deve ser dita?", opcoes:["Não, nem sempre","Depende","Sim"]},
+    {texto:"Quando satisfeito, prefere:", opcoes:["Provocar inveja","Compartilhar","Celebrar em silêncio"]},
+    {texto:"Você age para controlar situação?", opcoes:["Sim pra manter vantagem","Algumas vezes","Prefiro soltar"]},
+    {texto:"Você já sabotou alguém?", opcoes:["Sim para subir","Talvez","Nunca"]},
+    {texto:"Você evita pedir desculpas por:", opcoes:["Orgulho","Medo","Tudo bem pedir"]},
+    {texto:"Você teme perder poder?", opcoes:["Muito","Às vezes","Não me importa"]},
+    {texto:"Você prefere ser lembrado como:", opcoes:["Temido","Temido/respeitado","Respeitado"]},
+    {texto:"Você mente para evitar problemas?", opcoes:["Sempre que possível","Às vezes","Nunca"]},
+    {texto:"Você se considera vaidoso?", opcoes:["Sim","Um pouco","Não"]},
+    {texto:"Você guarda rancor?", opcoes:["Sempre","Em casos","Raramente"]},
+    {texto:"Você já foi injusto com alguém?", opcoes:["Sim e sei","Talvez sem intenção","Não"]},
+    {texto:"Você se orgulha de manipular situações?", opcoes:["Sim","Às vezes","Não"]},
+    {texto:"Você prefere controlar decisões?", opcoes:["Sempre","Quando necessário","Nunca"]},
+    {texto:"Você já se aproveitou de confiança?", opcoes:["Sim","Eventualmente","Nunca"]},
+    {texto:"O que evita mostrar para os outros?", opcoes:["Medo profundo","Arrependimentos","Vulnerabilidade"]},
+    {texto:"Você responde com hostilidade quando...", opcoes:["Sentido atacado","Falta de respeito","Raramente"]},
+    {texto:"Você já fingiu afinidade por interesse?", opcoes:["Sim","Algumas vezes","Não"]},
+    {texto:"Você busca status por:", opcoes:["Imagem","Conforto","Nada disso"]},
+    {texto:"Você cultiva aparências para:", opcoes:["Ganhar vantagem","Sobreviver socialmente","Não cultiva"]},
+    {texto:"Se pudesse agir impunemente, você...", opcoes:["Faria o que quer","Seria seletivo","Continuaria ético"]},
+    {texto:"Você evita responsabilizar-se por:", opcoes:["Erros caros","Consequências","Nunca evito"]},
+    {texto:"Você prefere ganhar ou entender?", opcoes:["Ganhar","Ambos","Entender"]},
+    {texto:"Você age por inveja quando...", opcoes:["Vê sucesso alheio","Sente-se negligenciado","Raramente"]},
+    {texto:"Você considera boa estratégia trapacear?", opcoes:["Sim se funciona","Depende","Não"]},
+    {texto:"Você esconde intenções reais por:", opcoes:["Proteção","Vantagem","Transparência"]},
+    {texto:"Você costuma desconfiar das pessoas por:", opcoes:["Experiências ruins","Intuição","Confio cedo"]},
+    {texto:"Você já escolheu ganhos em vez de princípios?", opcoes:["Sim","Às vezes","Nunca"]},
+    {texto:"Você prefere obedecer ou comandar?", opcoes:["Mandar","Depende","Seguir"]},
+    {texto:"Você acredita que empatia é fraqueza?", opcoes:["Às vezes","Depende","Não"]},
+    {texto:"Se alguém se reaproxima, você...", opcoes:["Desconfiado","Recebo cauteloso","Aceito de bom grado"]},
+    {texto:"Você já se arrependeu de ferir alguém?", opcoes:["Sim","Às vezes","Nunca"]},
+    {texto:"Você tende a escolher o caminho fácil para vencer?", opcoes:["Frequentemente","Depende","Não"]},
+    {texto:"Você mentiria para proteger alguém que ama?", opcoes:["Sim","Talvez","Não"]},
+    {texto:"Você prefere manter controle emocional?", opcoes:["Sim, sempre","Quase sempre","Não ligo"]},
+    {texto:"Você já usou charme como estratégia?", opcoes:["Sim","Às vezes","Não"]},
+    {texto:"Você acha que o fim justifica os meios?", opcoes:["Muitas vezes","Depende do fim","Nunca"]},
+    {texto:"Você evita mostrar empatia para não ser explorado?", opcoes:["Sim","Às vezes","Não"]},
+    {texto:"Você já tratou alguém como inferior?", opcoes:["Sim","Eventualmente","Não jamais"]},
+    {texto:"Você tem medo da verdade sobre si mesmo?", opcoes:["Sim","Em parte","Não tenho medo"]},
+    {texto:"Você já agiu pra ferir reputação de alguém?", opcoes:["Sim","Já pensei","Nunca"]},
+    {texto:"Você prioriza vantagem pessoal sempre?", opcoes:["Sim","Quase sempre","Não"]},
+    {texto:"Você se transforma quando convém?", opcoes:["Sempre","Às vezes","Não"]},
+    {texto:"Você guarda segredo por interesse?", opcoes:["Sim","Depende","Não"]},
+    {texto:"Quando elogiado, você pensa:", opcoes:["Uso isso","Aceito com orgulho","Agradeço e sigo"]},
+    {texto:"Já se beneficiou do sofrimento alheio?", opcoes:["Sim","Infelizmente","Não"]}
+  ];
+
+     
+// [...continuação até +60 perguntas]
+const [r1, r2, r3] = perguntasInversas;
+
+function sortearPerguntasInvertidas(quantidade = 3) { const embaralhadas = perguntasInvertidas.sort(() => Math.random() - 0.5); return embaralhadas.slice(0, quantidade); }
+
+// Export para uso no site export { perguntasInvertidas, sortearPerguntasInvertidas };
+
+
+    const container = document.getElementById("perguntas");
+
+    function embaralhar(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function carregarPerguntas() {
+      const perguntasSorteadas = embaralhar([...perguntasInversas]).slice(0, 3);
+      perguntasSorteadas.forEach((pergunta, index) => {
+        const div = document.createElement("div");
+        div.className = "pergunta";
+        div.innerHTML = `<h2>${pergunta.texto}</h2>`;
+        pergunta.opcoes.forEach((opcaoTexto, i) => {
+          const opcao = document.createElement("div");
+          opcao.className = "opcao";
+          opcao.textContent = opcaoTexto;
+          opcao.onclick = () => selecionarOpcao(index, i);
+          div.appendChild(opcao);
+        });
+        container.appendChild(div);
+      });
+    }
+
+    let respostasSelecionadas = {};
+
+    function selecionarOpcao(perguntaIndex, opcaoIndex) {
+      const perguntaDivs = document.querySelectorAll(".pergunta")[perguntaIndex];
+      const opcoes = perguntaDivs.querySelectorAll(".opcao");
+      opcoes.forEach(op => op.classList.remove("selecionada"));
+      opcoes[opcaoIndex].classList.add("selecionada");
+      respostasSelecionadas[perguntaIndex] = opcoes[opcaoIndex].textContent;
+    }
+
+    carregarPerguntas();
+ 
+function sortearPerguntas(lista, quantidade) {
+  const copia = [...lista];
+  const sorteadas = [];
+  while (sorteadas.length < quantidade && copia.length > 0) {
+    const i = Math.floor(Math.random() * copia.length);
+    sorteadas.push(copia.splice(i, 1)[0]);
+  }
+  return sorteadas;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("perguntasContainer");
+  const perguntasSorteadas = sortearPerguntas(perguntasInvertida, 3);
+
+  perguntasSorteadas.forEach((perguntaObj, index) => {
+    const div = document.createElement("div");
+    div.classList.add("pergunta");
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = perguntaObj.pergunta;
+    div.appendChild(titulo);
+
+    perguntaObj.opcoes.forEach((opcao, i) => {
+      const label = document.createElement("label");
+      label.innerHTML = `
+        <input type="radio" name="pergunta${index}" value="${opcao}" required>
+        ${opcao}
+      `;
+      div.appendChild(label);
+    });
+
+    container.appendChild(div);
+  });
+
+  const form = document.getElementById("quizForm");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const respostas = [];
+    perguntasSorteadas.forEach((_, index) => {
+      const selecionada = document.querySelector(`input[name="pergunta${index}"]:checked`);
+      respostas.push(selecionada.value);
+    });
+    localStorage.setItem("respostasInvertida", JSON.stringify(respostas));
+    
+  });
+
+
+  
+});
+
+
+
+function gerarResultado() {
+      if (Object.keys(respostasSelecionadas).length < 3) {
+        alert("Responda todas as perguntas.");
+        return;
+      }
+      localStorage.setItem("respostasInversas", JSON.stringify(respostasSelecionadas));
+      window.location.href = "result.invert.html";
+    
+        const resultados = [
+            "Alguem que vê luz em meio à escuridão, mas tudo bem porque isso é Realista .",
+            "alguem que sua força está na calma que transmite, mesmo sendo nesseçario as vezes.",
+            "Alguem que tem um olhar que vê além, tens que parar de viver no automático evolua mais.",
+            "Aquele que a presença muda o ambiente. Seja mais desapegado e avontade, espelhe os movimentos dos deles.",
+            "Alguem Raso e preguiçoso — e isso é sua maior arma.",
+            "Aquele que o seu  silêncio fala mais que mil palavras, tens que aprender a ouvir mais e falar menos.",
+           "Alguém que se esconde. A vida exige sua presença ativa.",
+   "Um espectador da própria vida, vivendo no automático. Nasceu para causar impacto.",
+   " Que tem um lado profundo que se recusa a aceitar o silencio como resposta, e isso é o seu forte.",
+   "Aquele que não consegue ser  autentico e  sua maior defesa é a manipulação e imitação.",
+   "Alguém raso e conformista. Sua essência clama por profundidade verdadeira.",
+   "alguém que se esconde e desiste fácil. A vida exige sua presença ativa.",
+    "alguém limitado por padrões e dificuldades. Sua essência desafia o comum.",
+   "que não se rende ao superficial — mesmo quando tudo empurra nessa direção.",
+
+"Alguém que se perde na superfície, sua mente insiste em buscar o que está escondido darias um bom detetive.",
+
+"O tipo de pessoa que se satisfaz com respostas fáceis, sua alma exige complexidade e explicidade.",
+
+"Aguém que some e não causa impacto, Sua ausência revela o quanto realmente você importa.",
+
+"Aquele que foge da dor, Você transforma em evolução como diz o ditado *Não se cria coisas incriveis na zona de coforto*.",
+
+"Um espelho comum, pois refletes o que os outros não querem ver *ser melhor que eles* e não vives para agradar o mundo.",
+
+"Alguém superficial e fraco, pois mesmo nas falhas encontras sentido e uma forma de continuar.",
+
+"Alguém preso ao passado, mas ele deixa cicatrizes e usas como um mapa e aprendisados.",
+
+"O que segue a multidão e aparencias, apenas segues o teu proposito e sonho. Afinal de contas podemos ter o mesmo proposito comm caminhos diferes.",
+
+"Aquele que evita perguntas, mas quem questiona até o óbvio e muits das vezes consegues arrancar a verdade de alguém.",
+
+"Alguém limitado, mas ainda assim se contém esperando o momento certo. A verdade é que não existe e nunca existui momento certo pra nada,apenas faça.",
+
+"Apenas um simples humano, mas uma metáfora viva. Você ainda vai fazer a diferença,tudo no seu tempo.",
+
+"Espectador da própria vida , você é o ponto de virada ninguém vai te mudar só você pode e consegue evoluir a tua vida.",
+
+"Alguém que não é notado, mas quem acende em silêncio sua presença e geito de ser é único, foste para algo maior é só ter Fé e muita Disciplina.",
+
+"Alguém sombrio e insensível, mas você é o contraste que dá sentido à luz em sua casa.",
+
+"Alguém cego e complicado, mas escolhe o que quer enxergar, você é decisivo e seguro com sigo mesmo.",
+
+"alguém feito para simplesmente aceitar e seguir, mas para *questionar,pensar e desidir* você não faz algo simplesmente para agradar alguém.",
+
+"Alguém passivo e fraco, mas você é inteligente demais pra ficar por aí descotindo e se justificar para qualquer um. Você é mais duque isso.",
+
+"Alguém Comum e básico , mas você não mostra o seu potêncial total uque muitos não fazem tornando-te insubstimavél e temido.",
+
+"Alguém preso e lemitado  ao presente, porque a vida da volta. Como diz o ditado *Não é como começa, é como termina.* tudo é questão de tempo",
+
+"Aquele que esquece facilmente , mas alguém que guarda maus e bons momentos dentro de si. Valorizando cada aventuras, momentos e desafios",
+
+"Alguém limitado e medroso, mas você gosta de *Aprender, Agir e Evoluir*, mesmo sabendo que tudo pode dar errado",
+
+"Alguém neutro e sem graça, poque no fundo você sabe que a vida é curta para gasta-la viver sem *sorrir,amar,sofrer,aprender e ser notado*.",
+
+"Alguém que aguarda rancor, mas a cicatriz é que permanece e te lembra que não deves confiar de novo.",
+ 
+"Alguém que se perde na superfície e repetições, pois a sua essência sempre busca profundidade, aventura e coisas novas.",
+
+"Aquele que foge da dor, porque a vida te ensinou que as vezes é necessario sofrer e então aprender com elas .",
+
+"Movido pelo vazio e aleatoridade, já que dentro de si existe um propósito escondido.",
+
+"Um reflexo frágil, mas a ausência de medo te tornou aguem resistente e decisivo.",
+
+"Aquele que se rende ao caos, porque a sua mente consegue estar em ordem na confusão e dificuldade para continuar.",
+
+"Limitado pelo silêncio e desafio, pois até no não dito surge a sua força e motivação.",
+
+"Alguem narcisista ou desumano, porque até o peso alheio toca a sua alma.",
+
+"O prisioneiro das aparências, pois o que te guia é aquilo que poucos percebem.",
+
+"Alguem estático, porque até no vazio você encontra movimento para evoluir e se divertir.",
+
+] ;
+
+const sorteado = resultados[Math.floor(Math.random() * resultados.length)]; 
+
+ localStorage.setItem("resultadoSalvo", sorteado);
+
+ window.location.href = "result.invert.html";
+}
+
+
+
+
+
+
+
+
+
+  </script>
+</body>
+</html>
