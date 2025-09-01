@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>>Quem você Relmente é-Filtro de Personalidae Atual🎭</title>
+</head>
+<body>
+    
+  <div class="container">
+    <div class="titulo"> <h1>Descubra quem você Realmente é !!!</h1> </div>
+    <P> <b>  Explorar a si mesmo é um risco necessário ! </b> </P>
+    <div id="perguntas"></div>
+    <button  onclick="gerarResultado()"><b>Descobrir</b></button>
+    <div class="marca">© JB.evolution</div>
+  </div>
+
+
+<script>
+
+const perguntasInversas = [
+      {texto:"O que te move ao acordar?", opcoes:["Curiosidade","Responsabilidade","Vontade de criar"]},
+      {texto:"Como você age diante de um desafio inesperado?", opcoes:["Analiso e ajo","Ajo por impulso","Busco apoio"]},
+      {texto:"Qual é o seu modo preferido de aprender?", opcoes:["Lendo e refletindo","Fazendo na prática","Conversando com alguém"]},
+      {texto:"O que você mais valoriza numa amizade?", opcoes:["Lealdade","Diversão","Crescimento mútuo"]},
+      {texto:"Como você lida com críticas construtivas?", opcoes:["Absorvo e melhoro","Fico na defensiva","Analiso e escolho"]},
+      {texto:"Você se considera mais:", opcoes:["Calmo e centrado","Intenso e apaixonado","Curioso e investigativo"]},
+      {texto:"Quando tomas decisão, você tende a:", opcoes:["Planejar com lógica","Seguir intuição","Misturar os dois"]},
+      {texto:"O que te incomoda mais?", opcoes:["Falsidade","Falta de foco","Superficialidade"]},
+      {texto:"Como reage à pressão?", opcoes:["Mantenho a calma","Fico ansioso mas sigo","Uso como combustível"]},
+      {texto:"O que é sucesso pra você?", opcoes:["Realização pessoal","Reconhecimento","Paz de espírito"]},
+      {texto:"Você se define como:", opcoes:["Autêntico","Ambicioso","Prático"]},
+      {texto:"O que mais te inspira?", opcoes:["Ver algo novo","Projetos desafiadores","Pessoas que ajudam"]},
+      {texto:"Se precisas liderar, você é:", opcoes:["Justo e calmo","Enérgico e direto","Colaborativo e motivador"]},
+      {texto:"Como demonstras afeto?", opcoes:["Com ações","Com palavras intensas","Com cuidado diário"]},
+      {texto:"Sua relação com o tempo é:", opcoes:["Organizada","Espontânea","Equilibrada"]},
+      {texto:"Você prefere trabalhar:", opcoes:["Individualmente","Em equipe","Misturado"]},
+      {texto:"Normalmente qual é o seu papel em grupo?", opcoes:["Observador estratégico","Líder ativo","Conector emocional"]},
+      {texto:"O que mais evitas na tua vida?", opcoes:["Mentiras","Arriscar sem pensar","Perder controle"]},
+      {texto:"Quando tudo esta tranquilo, você:", opcoes:["Reflete profundamente","Cria coisas novas","Planeja o futuro"]},
+      {texto:"Sua maior força é:", opcoes:["Consistência","Criatividade","Adaptabilidade"]},
+      {texto:"Você procura:", opcoes:["Profundidade","Variedade","Estabilidade"]},
+      {texto:"Em fim de semana ideal, você:", opcoes:["Lê e reflete","Sai e se conecta","Explora novidades"]},
+      {texto:"O que te ajuda a seguir adiante?", opcoes:["Propósito claro","Comentários positivos","Resultados imediatos"]},
+      {texto:"Como lidas com fracasso?", opcoes:["Aprendo e sigo","Me culpo um pouco","Procuro culpados"]},
+      {texto:"Na vida você prefere:", opcoes:["Saber sempre a verdade","Manter paz a qualquer custo","Ser feliz mesmo na mentira"]},
+      {texto:"O que te define ao liderar?", opcoes:["Visão","Determinação","Empatia"]},
+      {texto:"Você se sente em paz quando:", opcoes:["Tem organização","Consegue criar","Sente conexão"]},
+      {texto:"O que mais te atrai numa ideia?", opcoes:["Profundidade","Impacto rápido","Originalidade"]},
+      {texto:"Se pudesse melhorar algo, seria:", opcoes:["Autoconhecimento","Rede de contatos","Status"]},
+      {texto:"Você prioriza na vida:", opcoes:["Crescer internamente","Conquistar metas","Manter equilíbrio"]},
+      {texto:"O que mais te  aborrece?", opcoes:["Desonestidade","Falta de visão","ignorância"]},
+      {texto:"Como lidas com pressões sociais?", opcoes:["Sigo meus princípios","Entro em pânico","Evito conflitos"]},
+      {texto:"Quando estas com medo, você:", opcoes:["Enfrenta com calma","Age por impulso","Busca apoio"]},
+      {texto:"Você se identifica mais com pessoas:", opcoes:["Pensadoras","Sentimentais","Patrícas"]},
+      {texto:"O que considera essencial em um projeto?", opcoes:["Ideas de mestre","Prosperidade","Retorno prático"]},
+      {texto:"Você valoriza em conversas:", opcoes:["Profundidade","Leveza","Resultados"]},
+      {texto:"Em decisões confusas,você usa:", opcoes:["Análise racional","Intuição forte","Alguem para te aconselhar"]},
+      {texto:"Como prefere passar tempos livres?", opcoes:["Criando","Socializando","Descansando"]},
+      {texto:"O que evita mostrar?", opcoes:["Vulnerabilidade","Medo","Ambição"]},
+      {texto:"O que mais admiras em alguém?", opcoes:["Honestidade","Talento","Força e disciplina"]},
+      {texto:"Se sente motivado por:", opcoes:["Missão","Desafios","Reconhecimento"]},
+      {texto:"Normalmente costumas a agir:", opcoes:["Com calma","Com paixão e determinação","Com estratégia"]},
+      {texto:"O que mais te pesa?", opcoes:["Falta de sentido","Perda de tempo","Resultado vazio"]},
+      {texto:"O que você busca em si mesmo:", opcoes:["Clareza e sabedoria","Intensidade e emocões fortes","Riquesa e solitude"]},
+      {texto:"Como reages à mudança grande?", opcoes:["Planejo e avanço","Me entusiasmo e penso grande","Fico cauteloso  e inceguro"]},
+      {texto:"Você prefere criar algo:", opcoes:["Original e profundo","Visível e popular","Útil e prático"]},
+      {texto:"Em conflitos, você tende a:", opcoes:["Ouvir e entender","Atacar direto","Fugir"]},
+      {texto:"Seu ponto forte é:", opcoes:["Ter foco e determinação","Dar conselho","Ter criatividade"]},
+      {texto:"O que mais te dá energia?", opcoes:["Fazer algo novo","Conectar-se com pessoas","Vencer desafios"]},
+      {texto: "Você jamis se relacionaria com uma pessoa", opcoes:["Falsa e invejosa","Caótica e impulsiva","muito seria e regrada"]},
+      {texto:"Se fores novo numa casa ou lugar e te maltratam, Você :",opcoes:["Mostra a tua parte sombria"," Se retiro e nunca mais volta","Conta tudo para todos"]},
+      {texto:"Se nasceres numa familia pobre, você :",opcoes: ["Luta e estuda  para mudar, isso ","Aceita a realidade e só vive","Se torna desonesto para sobreviver"]},
+      {texto:"Se alguem te faz mal, você :",opcoes:["Procura sua fraquesa e faz pior","Se afasta e não faz nada","ignoro e deicho o Carma fazer o resto"]},
+      {texto:"O que você faz quando tudo da certo:",opcoes:["vivo ingonrando os riscos","Agradeço ao Criador e continuo","Aproveito ao maximo sem pensar no amanhã"]},
+      {texto:"O que mas te pesa:",opcoes:["Pedir desculpa","Admitir que erraste","Mostrar-se superior que o outro"]},
+
+
+      {texto:"Quando algo te abala por dentro, o que fazes primeiro?", opcoes:["Procuro entender o motivo","Tento distrair a mente","Guardo até passar"]},
+
+{texto:"Se ninguém fosse te julgar, como mostrarias quem realmente és?", opcoes:["Com palavras","Com atitudes","Com silêncio"]},
+
+{texto:"Diante de escolhas difíceis, o que costuma pesar mais?", opcoes:["O que sinto","O que é lógico","O que os outros esperam"]},
+
+{texto:"Quando o inesperado acontece, qual é a tua reação mais natural?", opcoes:["Me adapto rápido","Me paraliso por um tempo","Procuro controlar"]},
+
+{texto:"Na convivência, o que te conquista de verdade em alguém?", opcoes:["A calma que transmite","A verdade que carrega","A energia que desperta"]},
+
+{texto:"Quando pensas no futuro, qual é a sensação mais forte?", opcoes:["Ansiedade","Esperança","Incerteza"]},
+
+{texto:"Se tivesses que perder algo, o que te doeria mais?", opcoes:["Tuas memórias","Tuas conexões","Tua liberdade"]},
+
+{texto:"No silêncio da noite, o que mais domina tua mente?", opcoes:["Reflexões do passado","Sonhos do futuro","O agora"]},
+
+{texto:"Quando tens uma grande vitória, como reages?", opcoes:["Celebrando sozinho","Compartilhando","Planejando o próximo passo"]},
+
+{texto:"Na dor dos outros, qual é tua primeira reação?", opcoes:["Empatia","Distância","Ajuda prática"]},
+
+{texto:"Se o mundo parasse hoje, o que sentirias que faltou?", opcoes:["Amar mais","Realizar mais","Descansar mais"]},
+
+{texto:"Quando alguém te decepciona, o que acontece dentro de ti?", opcoes:["Fico frio","Fico ferido","Fico indiferente"]},
+
+{texto:"Se pudesse mudar só uma coisa em ti, o que seria?", opcoes:["Minha mente","Meu coração","Minhas atitudes"]},
+
+{texto:"O que te dá a sensação de estar vivo de verdade?", opcoes:["Superar limites","Conectar-se com alguém","Momentos de paz"]},
+
+{texto:"Quando o medo aparece, tu costumas...", opcoes:["Enfrentar mesmo tremendo","Fugir sem pensar","Esperar ele passar"]},
+
+{texto:"Quando algo te abala por dentro, o que faz primeiro?", opcoes:["Procuro entender o motivo","Tento distrair a mente","Guardo até passar"]},
+
+{texto:"Se ninguém fosse te julgar, como mostrarias quem realmente és?", opcoes:["Com palavras","Com atitudes","Com silêncio"]},
+
+{texto:"Diante de escolhas difíceis, o que costuma pesar mais?", opcoes:["O que sinto","O que é lógico","O que os outros esperam"]},
+
+{texto:"Quando o inesperado acontece, qual é a tua reação mais natural?", opcoes:["Me adapto rápido","Me paraliso por um tempo","Procuro controlar"]},
+
+{texto:"Na convivência, o que te conquista de verdade em alguém?", opcoes:["A calma que transmite","A verdade que carrega","A energia que desperta"]},
+
+{texto:"Quando pensas no futuro, qual é a sensação mais forte?", opcoes:["Ansiedade","Esperança","Incerteza"]},
+
+{texto:"Se tivesses que perder algo, o que te doeria mais?", opcoes:["Tuas memórias","Tuas conexões","Tua liberdade"]},
+
+{texto:"No silêncio da noite, o que mais domina tua mente?", opcoes:["Reflexões do passado","Sonhos do futuro","O agora"]},
+
+{texto:"Quando tens uma grande vitória, como reages?", opcoes:["Celebrando sozinho","Compartilhando","Planejando o próximo passo"]},
+
+{texto:"Na dor dos outros, qual é tua primeira reação?", opcoes:["Empatia","Distância","Ajuda prática"]},
+
+{texto:"Se o mundo parasse hoje, o que sentirias que faltou?", opcoes:["Amar mais","Realizar mais","Descansar mais"]},
+
+{texto:"Quando alguém te decepciona, o que acontece dentro de ti?", opcoes:["Fico frio","Fico ferido","Fico indiferente"]},
+
+{texto:"Se pudesse mudar só uma coisa em ti, o que seria?", opcoes:["Minha mente","Meu coração","Minhas atitudes"]},
+
+{texto:"O que te dá a sensação de estar vivo de verdade?", opcoes:["Superar limites","Conectar-se com alguém","Momentos de paz"]},
+
+{texto:"Quando o medo aparece, tu costumas...", opcoes:["Enfrentar mesmo tremendo","Fugir sem pensar","Esperar ele passar"]},
+
+
+{texto:"O que mais te atrai em uma pessoa?", opcoes:["A inteligência","A autenticidade","A energia"]},
+
+{texto:"Quando estás em um grupo, geralmente és...", opcoes:["O que observa","O que lidera","O que conecta todos"]},
+
+{texto:"Qual a tua reação diante de uma crítica?", opcoes:["Reflito e ajusto","Fico na defensiva","Ignoro completamente"]},
+
+{texto:"Quando tens tempo livre, preferes...", opcoes:["Estar sozinho","Estar com poucas pessoas","Estar com muitos amigos"]},
+
+{texto:"Como tomas decisões importantes?", opcoes:["Com base na lógica","No que sinto no momento","Peço opinião"]},
+
+{texto:"O que mais te motiva?", opcoes:["Objetivos pessoais","Reconhecimento","Estabilidade"]},
+
+{texto:"O que mais te incomoda?", opcoes:["Mentiras","Desorganização","Indiferença"]},
+
+{texto:"Quando enfrentas um problema, és do tipo que...", opcoes:["Enfrenta de frente","Adia para depois","Espera que se resolva"]},
+
+{texto:"Se pudesse escolher, viverias mais...", opcoes:["No passado","No presente","No futuro"]},
+
+{texto:"Como lidas com pessoas difíceis?", opcoes:["Com paciência","Com frieza","Com confronto direto"]},
+
+{texto:"Na hora de aprender algo novo, tu...", opcoes:["Te jogas de cabeça","Vais aos poucos","Esperas segurança antes"]},
+
+{texto:"O que te dá mais satisfação?", opcoes:["Conquistar sozinho","Ajudar os outros","Ver todos vencerem"]},
+
+{texto:"Quando erras, normalmente...", opcoes:["Assumes o erro","Tentas justificar","Finges que não aconteceu"]},
+
+{texto:"Qual o teu maior medo?", opcoes:["Fracassar","Ser esquecido","Não ser amado"]},
+
+{texto:"Qual ambiente preferes?", opcoes:["Tranquilo","Agitado","Equilibrado"]},
+
+{texto:"Quando conheces alguém novo, tu...", opcoes:["Observas primeiro","Falhas logo","Apenas reages à pessoa"]},
+
+{texto:"O que mais te irrita numa conversa?", opcoes:["Interrupções","Falsidade","Falta de interesse"]},
+
+{texto:"Como reages ao imprevisto?", opcoes:["Me adapto rápido","Fico perdido um pouco","Fico frustrado"]},
+
+{texto:"Preferes planejar ou improvisar?", opcoes:["Planejar tudo","Improvisar","Misturar os dois"]},
+
+{texto:"O que mais pesa na tua escolha?", opcoes:["Razão","Coração","O que os outros pensam"]},
+
+{texto:"Quando estás estressado, procuras...", opcoes:["Ficar sozinho","Desabafar","Distrair a mente"]},
+
+{texto:"O que mais valoriza em si mesmo?", opcoes:["A inteligência","A força de vontade","A empatia"]},
+
+{texto:"Quando tens uma meta, tu...", opcoes:["Segues até o fim","Mudaste a estratégia","Desistes fácil"]},
+
+{texto:"Como és em relacionamentos?", opcoes:["Intenso","Cuidadoso","Reservado"]},
+
+{texto:"Quando recebes elogios, tu...", opcoes:["Aceitas de boa","Ficas envergonhado","Desconfias"]},
+
+{texto:"O que te move mais?", opcoes:["O desafio","O amor","A segurança"]},
+
+{texto:"Qual é o teu ritmo de vida?", opcoes:["Acelerado","Moderado","Lento e calmo"]},
+
+{texto:"Quando alguém erra contigo, tu...", opcoes:["Perdoas rápido","Guardas um pouco","Nunca esqueces"]},
+
+{texto:"O que mais te incomoda em ti mesmo?", opcoes:["A ansiedade","A preguiça","A insegurança"]},
+
+{texto:"Como defines sucesso?", opcoes:["Conquistas pessoais","Reconhecimento social","Ter paz"]},
+
+{texto:"Qual o teu estilo de pensamento?", opcoes:["Analítico","Criativo","Prático"]},
+
+{texto:"Como ages diante de mudanças?", opcoes:["Aceito bem","Resisto um pouco","Só aceito se não tiver opção"]},
+
+{texto:"O que preferes em conversas?", opcoes:["Assuntos profundos","Assuntos leves","Mistura dos dois"]},
+
+{texto:"Quando tens um objetivo difícil, tu...", opcoes:["Insistes até conseguir","Mudas de caminho","Desistes"]},
+
+{texto:"Como lidas com silêncio?", opcoes:["É confortável","É desconfortável","Depende do momento"]},
+
+{texto:"O que mais valoriza nas amizades?", opcoes:["Lealdade","Diversão","Crescimento mútuo"]},
+
+{texto:"Quando tens de trabalhar em grupo, tu...", opcoes:["Assumes liderança","Cumpre a tua parte","Esperas instruções"]},
+
+{texto:"Quando algo dá errado, tu...", opcoes:["Aprendes com isso","Reclamas muito","Ignoras e segues"]},
+
+{texto:"O que preferes?", opcoes:["Estabilidade","Risco","Novidade constante"]},
+
+{texto:"O que mais te inspira?", opcoes:["Histórias reais","Arte e criatividade","Ciência e lógica"]},
+
+{texto:"Quando estás apaixonado, tu...", opcoes:["Te entregas totalmente","Tens cautela","Escondes sentimentos"]},
+
+{texto:"O que mais te dá energia?", opcoes:["Metas claras","Pessoas ao redor","Momentos de descanso"]},
+
+{texto:"O que preferes evitar?", opcoes:["Conflitos","Solidão","Rotina"]},
+
+{texto:"Qual tipo de desafio mais te atrai?", opcoes:["Intelectual","Emocional","Físico"]},
+
+{texto:"Quando tens que escolher rápido, tu...", opcoes:["Segues o instinto","Pensas rápido","Vais pelo mais fácil"]},
+
+{texto:"O que mais te prende em um lugar?", opcoes:["As pessoas","O ambiente","As oportunidades"]},
+
+{texto:"Como lidas com regras?", opcoes:["Sigo sempre","Questiono algumas","Quebro se preciso"]},
+
+{texto:"Qual é tua relação com o tempo?", opcoes:["Sempre correndo","No meu ritmo","Deixo rolar"]},
+
+{texto:"Quando te sentes perdido, tu...", opcoes:["Buscas respostas","Ficas parado","Deixas a vida guiar"]},
+
+{texto:"O que mais te traz paz?", opcoes:["Silêncio","Companhia certa","Objetivos cumpridos"]},
+
+{texto:"Qual é o teu maior impulso?", opcoes:["Ajudar","Vencer","Proteger"]},
+
+{texto:"Quando algo importante está em jogo, tu...", opcoes:["Ficas calmo","Ficas ansioso","Finges calma"]},
+
+{texto:"Como defines liberdade?", opcoes:["Fazer escolhas","Não depender de ninguém","Ser quem sou"]},
+
+{texto:"O que preferes em viagens?", opcoes:["Explorar muito","Relaxar","Conhecer pessoas"]},
+
+{texto:"O que mais valorizas em ti?", opcoes:["Resiliência","Criatividade","Autenticidade"]},
+
+{texto:"Qual seria teu superpoder?", opcoes:["Ler mentes","Viajar no tempo","Ser invisível"]},
+
+{texto:"O que te deixa mais feliz?", opcoes:["Conquistar algo","Estar com pessoas queridas","Ter paz interior"]},
+
+{texto:"Qual é a tua prioridade?", opcoes:["Crescer","Ser amado","Ter segurança"]},
+
+
+{texto:"Quando alguém te elogia de verdade, o que sentes por dentro?", opcoes:["Orgulho","Vergonha boa","Desconfiança"]},
+
+{texto:"Quando erras diante de todos, o que fazes depois?", opcoes:["Levo na boa","Fico remoendo","Finjo que nada aconteceu"]},
+
+{texto:"Na tua infância, o que mais te marcou?", opcoes:["Brincadeiras","Conselhos","Dificuldades"]},
+
+{texto:"Quando alguém te ignora, qual é tua reação?", opcoes:["Dou o mesmo","Fico chateado","Procuro atenção"]},
+
+{texto:"O que mais te dá sensação de vitória?", opcoes:["Superar limites","Ser reconhecido","Ver quem duvidou calado"]},
+
+{texto:"Quando estás triste, o que mais procuras?", opcoes:["Ficar sozinho","Conversar","Distrair a mente"]},
+
+{texto:"Se te perguntarem quem és, o que dirias?", opcoes:["Minhas conquistas","Minha essência","Ainda não sei"]},
+
+{texto:"O que mais mexe contigo?", opcoes:["Injustiça","Solidão","Rejeição"]},
+
+{texto:"Quando lembras do passado, o que mais aparece?", opcoes:["Momentos bons","Momentos ruins","O que poderia ter sido"]},
+
+{texto:"Quando alguém precisa de ti, tu...", opcoes:["Ajudo logo","Penso antes","Fico na dúvida"]},
+
+{texto:"Na escola, o que mais eras?", opcoes:["Disciplinado","Rebelde","Distraído"]},
+
+{texto:"Quando recebes uma surpresa, tu...", opcoes:["Fico feliz","Desconfio","Não sei reagir"]},
+
+{texto:"O que dói mais?", opcoes:["Uma mentira","Uma traição","Ser esquecido"]},
+
+{texto:"Quando tens que esperar, tu...", opcoes:["Sou paciente","Fico impaciente","Desisto logo"]},
+
+{texto:"Se pudesse voltar no tempo, escolherias...", opcoes:["Reviver um bom dia","Mudar um erro","Não voltar"]},
+
+{texto:"Quando pensas no futuro, imaginas...", opcoes:["Sucesso","Família","Liberdade"]},
+
+{texto:"O que te dá mais orgulho?", opcoes:["Quem me tornei","O que já conquistei","Quem tenho ao meu lado"]},
+
+{texto:"Na amizade, o que mais vale?", opcoes:["Lealdade","Diversão","Ajuda"]},
+
+{texto:"Quando falam mal de ti, tu...", opcoes:["Enfrento","Ignoro","Me afasto"]},
+
+{texto:"O que te dá mais paz?", opcoes:["Silêncio","Boa companhia","Conquista realizada"]},
+
+{texto:"Quando alguém te decepciona, tu...", opcoes:["Perdoo rápido","Demoro a esquecer","Corto de vez"]},
+
+{texto:"O que mais pesa para ti?", opcoes:["O olhar dos outros","O que penso de mim","O que já vivi"]},
+
+{texto:"Quando tens medo, tu...", opcoes:["Enfrento mesmo assim","Evito ao máximo","Peço ajuda"]},
+
+{texto:"O que te deixa mais ansioso?", opcoes:["Esperar respostas","Não ter controle","Não saber o futuro"]},
+
+{texto:"Na tua rotina, o que é indispensável?", opcoes:["Um momento de calma","Um objetivo claro","Um contato com alguém"]},
+
+{texto:"O que mais te emociona?", opcoes:["Uma música","Um abraço","Uma lembrança"]},
+
+{texto:"Quando tens que escolher, tu...", opcoes:["Vou pelo coração","Vou pela razão","Vejo o que é mais seguro"]},
+
+{texto:"O que mais te incomoda em ti mesmo?", opcoes:["Minha pressa","Minha insegurança","Minha preguiça"]},
+
+{texto:"Quando tens uma conquista, tu...", opcoes:["Divido com os outros","Guardo para mim","Já penso na próxima"]},
+
+{texto:"Qual seria teu superpoder?", opcoes:["Ler mentes","Voltar no tempo","Voar"]},
+
+{texto:"Quando alguém precisa de conselho, tu...", opcoes:["Escuto muito","Falo logo o que penso","Fujo da responsabilidade"]},
+
+{texto:"O que mais te dá força?", opcoes:["Meus sonhos","Quem amo","Minhas cicatrizes"]},
+
+{texto:"Quando estás sozinho, tu...", opcoes:["Refletes","Te distrais","Ficas inquieto"]},
+
+{texto:"O que é mais difícil para ti?", opcoes:["Pedir desculpa","Esperar","Aceitar o fim"]},
+
+{texto:"Quando erras, tu...", opcoes:["Assumo logo","Tento justificar","Finjo não ver"]},
+
+{texto:"O que mais te acalma?", opcoes:["Um abraço","Um conselho","Um tempo só"]},
+
+{texto:"Se pudesse mudar só uma coisa, seria...", opcoes:["Minha mente","Meu coração","Meu destino"]},
+
+{texto:"Quando lembras de quem já se foi, tu...", opcoes:["Sinto gratidão","Sinto dor","Sinto vazio"]},
+
+{texto:"O que mais te tira do sério?", opcoes:["Mentiras","Falsidade","Falta de respeito"]},
+
+{texto:"Quando vês alguém sofrendo, tu...", opcoes:["Ajudo logo","Penso no que faria","Fico paralisado"]},
+
+{texto:"O que mais procuras em alguém?", opcoes:["Verdade","Carinho","Força"]},
+
+{texto:"Quando tens que recomeçar, tu...", opcoes:["Me animo fácil","Fico inseguro","Adio o começo"]},
+
+{texto:"O que mais pesa no teu coração?", opcoes:["Um erro","Uma perda","Uma palavra não dita"]},
+
+{texto:"Quando alguém te inspira, tu...", opcoes:["Imito um pouco","Aprendo o melhor","Admiro de longe"]},
+
+{texto:"O que mais te prende num lugar?", opcoes:["As pessoas","O ambiente","As memórias"]},
+
+{texto:"Quando pensas na felicidade, tu imaginas...", opcoes:["Conquistar","Compartilhar","Descansar"]},
+
+{texto:"Quando tens que guardar segredo, tu...", opcoes:["Consigo segurar","Acabo contando","Esqueço fácil"]},
+
+{texto:"O que mais te surpreende na vida?", opcoes:["A rapidez das coisas","As mudanças de pessoas","As voltas do destino"]},
+
+{texto:"Quando falham contigo, tu...", opcoes:["Dou mais uma chance","Fico frio","Me afasto logo"]},
+
+{texto:"O que mais valoriza no amor?", opcoes:["Cumplicidade","Respeito","Carinho"]},
+
+{texto:"Quando tens que falar em público, tu...", opcoes:["Fico nervoso","Finjo confiança","Vou natural"]},
+
+{texto:"O que mais te inspira a seguir?", opcoes:["Um sonho","Uma pessoa","Uma lembrança"]},
+
+{texto:"Quando a vida te testa, tu...", opcoes:["Me fortaleço","Me abalo","Busco apoio"]},
+
+{texto:"O que mais te faz sorrir?", opcoes:["Uma vitória","Um reencontro","Uma surpresa simples"]},
+
+{texto:"Quando pensas em desistir, o que te segura?", opcoes:["Meu orgulho","Quem acredita em mim","Meus objetivos"]},
+
+{texto:"O que mais pesa no fim do dia?", opcoes:["O cansaço","O que não fiz","O que senti"]},
+
+{texto:"Quando alguém confia em ti, tu...", opcoes:["Me esforço mais","Tenho medo de falhar","Fico tranquilo"]},
+
+{texto:"O que mais significa para ti?", opcoes:["Ser lembrado","Ser amado","Ser livre"]},
+
+{texto:"Quando alguém acredita em você mais do que você mesmo, o que sente?", opcoes:["Força e motivação","Pressão e medo de falhar","Desconfiança"]},
+
+{texto:"Quando você perde algo importante, o que dói mais?", opcoes:["A lembrança","O vazio","A sensação de culpa"]},
+
+{texto:"Quando alguém te ouve sem interromper, você sente...", opcoes:["Alívio","Estranheza","Gratidão"]},
+
+{texto:"Qual é o silêncio que mais te marca?", opcoes:["O de quem foi embora","O de quem está presente","O de dentro de você"]},
+
+{texto:"Quando você tem uma escolha difícil, o que fala mais alto?", opcoes:["Seu coração","Sua mente","O medo"]},
+
+{texto:"Quando alguém te decepciona, o que vem primeiro?", opcoes:["Raiva","Tristeza","Indiferença"]},
+
+{texto:"O que mais te prende em uma lembrança?", opcoes:["O cheiro","A imagem","A sensação"]},
+
+{texto:"Quando você chora, geralmente é por...", opcoes:["Dor","Saudade","Alívio"]},
+
+{texto:"O que mais te incomoda em promessas?", opcoes:["Quando não cumprem","Quando esquecem","Quando quebram"]},
+
+{texto:"Se tivesse que escolher, o que prefere perder?", opcoes:["Um sonho","Uma amizade","Um amor"]},
+
+{texto:"O que mais mexe com você em uma música?", opcoes:["A letra","A melodia","As memórias que traz"]},
+
+{texto:"Quando você lembra da infância, sente mais...", opcoes:["Saudade","Vergonha","Orgulho"]},
+
+{texto:"Quando alguém confia em você, qual é sua reação?", opcoes:["Dou meu máximo","Sinto medo de falhar","Levo com leveza"]},
+
+{texto:"O que mais dói ouvir?", opcoes:["Um adeus","Um 'não'","Um silêncio"]},
+
+{texto:"Quando você pensa em desistir, o que segura?", opcoes:["Minha força","Alguém importante","O medo de falhar"]},
+
+{texto:"Qual memória nunca sai de você?", opcoes:["Um erro","Um abraço","Uma perda"]},
+
+{texto:"Quando alguém não acredita em você, o que faz?", opcoes:["Provo o contrário","Ignoro","Desanimo"]},
+
+{texto:"O que mais te incomoda nas pessoas?", opcoes:["A falsidade","O orgulho","A indiferença"]},
+
+{texto:"Quando você sonha alto, o que sente?", opcoes:["Motivação","Medo","Dúvida"]},
+
+{texto:"O que mais mexe com seu orgulho?", opcoes:["Errar em público","Ser rejeitado","Ser esquecido"]},
+
+{texto:"Quando alguém fala de você pelas costas, como reage?", opcoes:["Enfrento","Ignoro","Fico ferido"]},
+
+{texto:"O que mais te prende em um lugar?", opcoes:["As pessoas","As memórias","As oportunidades"]},
+
+{texto:"Quando você precisa recomeçar, qual é sua maior dificuldade?", opcoes:["Aceitar o fim","Ter coragem","Seguir sem olhar atrás"]},
+
+{texto:"O que mais te move quando acorda?", opcoes:["Um sonho","Um dever","Uma pessoa"]},
+
+{texto:"Quando você sente solidão, o que mais pesa?", opcoes:["O silêncio","A falta de alguém","O vazio interno"]},
+
+{texto:"O que mais te incomoda em si mesmo?", opcoes:["O medo","A pressa","A insegurança"]},
+
+{texto:"Quando você falha, o que vem primeiro?", opcoes:["Aprendizado","Culpa","Negação"]},
+
+{texto:"O que mais te prende em alguém?", opcoes:["Olhar","Palavras","Atitudes"]},
+
+{texto:"Quando você perde a paciência, o que acontece?", opcoes:["Falo demais","Me calo","Me afasto"]},
+
+{texto:"O que mais dói quando você lembra do passado?", opcoes:["Erros","Oportunidades perdidas","Alguém que se foi"]},
+
+{texto:"Quando alguém te dá valor, você sente...", opcoes:["Alegria","Surpresa","Desconfiança"]},
+
+{texto:"O que mais te assusta no futuro?", opcoes:["Fracassar","Ficar sozinho","Não realizar nada"]},
+
+{texto:"Quando você ajuda alguém, sente mais...", opcoes:["Orgulho","Paz","Cansaço"]},
+
+{texto:"O que mais te decepciona?", opcoes:["Mentiras","Indiferença","Promessas vazias"]},
+
+{texto:"Quando você está cansado, o que falta mais?", opcoes:["Motivação","Descanso","Carinho"]},
+
+{texto:"O que mais te deixa inseguro?", opcoes:["A opinião dos outros","Seus próprios erros","O desconhecido"]},
+
+{texto:"Quando alguém vai embora, o que fica em você?", opcoes:["Raiva","Saudade","Indiferença"]},
+
+{texto:"O que mais mexe com seu coração?", opcoes:["Uma palavra","Um gesto","Um olhar"]},
+
+{texto:"Quando você falha diante de alguém importante, o que sente?", opcoes:["Vergonha","Culpa","Medo"]},
+
+{texto:"O que mais te dá esperança?", opcoes:["Histórias","Pessoas","Seus sonhos"]},
+
+{texto:"Quando você fica em silêncio, é mais por...", opcoes:["Reflexão","Tristeza","Fuga"]},
+
+{texto:"O que mais pesa no seu peito?", opcoes:["Um segredo","Um erro","Uma perda"]},
+
+{texto:"Quando alguém precisa de você, o que pensa primeiro?", opcoes:["No esforço","Na pessoa","No risco"]},
+
+{texto:"O que mais te prende em um relacionamento?", opcoes:["A confiança","O carinho","A lealdade"]},
+
+{texto:"Quando você lembra de um dia feliz, o que sente?", opcoes:["Saudade","Força","Vazio"]},
+
+{texto:"O que mais te dá medo em confiar?", opcoes:["Ser traído","Ser esquecido","Ser usado"]},
+
+{texto:"Quando você se olha no espelho, pensa mais em...", opcoes:["Quem fui","Quem sou","Quem quero ser"]},
+
+{texto:"O que mais mexe com seu ego?", opcoes:["Elogios","Críticas","Indiferença"]},
+
+{texto:"Quando alguém se afasta sem motivo, o que pensa?", opcoes:["Que é culpa minha","Que a pessoa mudou","Que nunca foi verdadeiro"]},
+
+{texto:"O que mais te dá força quando cai?", opcoes:["Orgulho","Fé","Alguém"]},
+
+{texto:"Quando você é lembrado por alguém, sente...", opcoes:["Alegria","Nostalgia","Indiferença"]},
+
+{texto:"O que mais te dói aceitar?", opcoes:["Um fim","Um erro","Uma rejeição"]},
+
+{texto:"Quando você sente raiva, o que faz?", opcoes:["Explodo","Guardo","Disfarço"]},
+
+{texto:"O que mais te acalma na vida?", opcoes:["Um abraço","Um conselho","O silêncio"]},
+
+{texto:"Quando alguém te surpreende, você sente mais...", opcoes:["Felicidade","Desconfiança","Medo"]},
+
+{texto:"O que mais te prende em quem você ama?", opcoes:["O olhar","O jeito","A presença"]},
+
+{texto:"Quando você sente saudade, o que dói mais?", opcoes:["O que não volta","O que ficou inacabado","O que nunca existiu"]},
+
+{texto:"O que mais te inspira a seguir em frente?", opcoes:["Um sonho","Uma dor","Uma pessoa"]},
+
+{texto:"Quando você está em paz, o que domina?", opcoes:["Gratidão","Orgulho","Medo de perder"]},
+
+{texto:"O que mais faz você sorrir sem perceber?", opcoes:["Uma lembrança","Uma mensagem","Um reencontro"]},
+
+
+];
+
+
+function sortearPerguntasInvertidas(quantidade = 3) { const embaralhadas = perguntasInvertidas.sort(() => Math.random() - 0.5); return embaralhadas.slice(0, quantidade); }
+
+// Export para uso no site export { perguntasInvertidas, sortearPerguntasInvertidas };
+
+
+
+    const container = document.getElementById("perguntas");
+
+    function embaralhar(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+
+    function carregarPerguntas() {
+      const perguntasSorteadas = embaralhar([...perguntasInversas]).slice(0, 3);
+      perguntasSorteadas.forEach((pergunta, index) => {
+        const div = document.createElement("div");
+        div.className = "pergunta";
+        div.innerHTML = `<h2>${pergunta.texto}</h2>`;
+        pergunta.opcoes.forEach((opcaoTexto, i) => {
+          const opcao = document.createElement("div");
+          opcao.className = "opcao";
+          opcao.textContent = opcaoTexto;
+          opcao.onclick = () => selecionarOpcao(index, i);
+          div.appendChild(opcao);
+        });
+        container.appendChild(div);
+      });
+    }
+
+    let respostasSelecionadas = {};
+
+    function selecionarOpcao(perguntaIndex, opcaoIndex) {
+      const perguntaDivs = document.querySelectorAll(".pergunta")[perguntaIndex];
+      const opcoes = perguntaDivs.querySelectorAll(".opcao");
+      opcoes.forEach(op => op.classList.remove("selecionada"));
+      opcoes[opcaoIndex].classList.add("selecionada");
+      respostasSelecionadas[perguntaIndex] = opcoes[opcaoIndex].textContent;
+    }
+
+
+    carregarPerguntas();
+ 
+function sortearPerguntas(lista, quantidade) {
+  const copia = [...lista];
+  const sorteadas = [];
+  while (sorteadas.length < quantidade && copia.length > 0) {
+    const i = Math.floor(Math.random() * copia.length);
+    sorteadas.push(copia.splice(i, 1)[0]);
+  }
+  return sorteadas;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("perguntasContainer");
+  const perguntasSorteadas = sortearPerguntas(perguntasInvertida, 3);
+
+  perguntasSorteadas.forEach((perguntaObj, index) => {
+    const div = document.createElement("div");
+    div.classList.add("pergunta");
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = perguntaObj.pergunta;
+    div.appendChild(titulo);
+
+    perguntaObj.opcoes.forEach((opcao, i) => {
+      const label = document.createElement("label");
+      label.innerHTML = `
+        <input type="radio" name="pergunta${index}" value="${opcao}" required>
+        ${opcao}
+      `;
+      div.appendChild(label);
+    });
+
+    container.appendChild(div);
+  });
+
+  const form = document.getElementById("quizForm");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const respostas = [];
+    perguntasSorteadas.forEach((_, index) => {
+      const selecionada = document.querySelector(`input[name="pergunta${index}"]:checked`);
+      respostas.push(selecionada.value);
+    });});
+});
+
+
+
+function gerarResultado() {
+      if (Object.keys(respostasSelecionadas).length < 3) {
+        alert("Por favor, responda todas as perguntas.");
+        return;
+      }
+
+localStorage.setItem ("result.tual", gerarResultado ) ;
+   
+  const resultados = [
+       " um espírito centrado com verdade própria — você inspira sem forçar.",
+       " Uma pessoa que tem uma mente calma na tempestade — profundo, fiel e com visão estratégica.",
+       "Alguém que sente demais e tenta esconder — mas há intensidade genuína dentro de você, e isso é que te torna único.",
+       "Uma pessoa que provavelmente foge por medo de falhar — mas sua profundidade é real e valiosa.",      
+" alguém que encara seus erros com coragem e transforma cada queda em aprendizado.",
+" quem valoriza autenticidade e busca viver de acordo com sua própria verdade.",
+" alguém que sente profundamente e age com intensidade, sem medo de se expor.",
+" quem percebe oportunidades onde os outros vêm apenas obstáculos.",
+" alguém que sabe equilibrar razão e emoção nas decisões mais importantes.",
+" quem transforma frustrações em combustível para crescer e evoluir.",
+" alguém que busca significado em cada experiência e momento da vida.",
+" quem enfrenta desafios sem fugir, aprendendo a cada passo que dá.",
+" alguém que valoriza relações verdadeiras e se afasta do superficial.",
+" quem sabe que paciência e persistência são aliados da realização.",
+" alguém que transforma curiosidade em conhecimento e autodescoberta.",
+" quem entende que a vida exige escolhas e sabe assumir suas consequências.",
+" alguém que explora seus limites e aprende com cada experiência intensa.",
+" quem reconhece o valor do silêncio e da reflexão profunda.",
+" alguém que mantém sua integridade mesmo diante de tentações.",
+" quem encontra força na vulnerabilidade e na honestidade consigo mesmo.",
+" alguém que aprende com os outros sem perder sua essência.",
+" quem transforma solidão em momentos de crescimento e clareza interior.",
+" alguém que age com empatia e entende o impacto de suas ações.",
+" quem valoriza a liberdade de pensar e viver de maneira autêntica.",
+" alguém que enfrenta medos e se desafia a cada oportunidade.",
+" quem percebe padrões e aprende a lidar com eles de forma estratégica.",
+" alguém que encontra beleza na simplicidade e na honestidade.",
+" quem sabe equilibrar trabalho, prazer e propósito de forma consciente.",
+" alguém que transforma obstáculos em oportunidades de evolução pessoal.",
+" quem sente paixão pelo que faz e inspira outros com sua intensidade.",
+" alguém que busca o equilíbrio entre razão, emoção e intuição.",
+" quem entende que crescimento exige paciência, foco e dedicação.",
+" alguém que valoriza autenticidade acima de aprovação social.",
+" quem aprende com cada experiência, mesmo as mais dolorosas.",
+" alguém que mantém sua essência mesmo em situações desafiadoras.",
+" quem encontra motivação nas pequenas conquistas diárias.",
+" alguém que transforma curiosidade em ações significativas e criativas.",
+" quem sabe quando esperar e quando agir, com estratégia e sabedoria.",
+" alguém que se permite sentir profundamente sem se perder no caos.",
+" quem encontra força em suas próprias imperfeições e vulnerabilidades.",
+" alguém que valoriza experiências genuínas mais que posses materiais.",
+" alguém que valoriza experiências genuínas mais que posses materiais.",
+" quem aprende a controlar impulsos e usar emoções a seu favor.",
+" alguém que transforma introspecção em autoconhecimento poderoso.",
+" quem encontra coragem em momentos de incerteza e mudança.",
+" alguém que enfrenta desafios emocionais e cresce com eles.",
+" quem transforma desejos em ações conscientes e planejadas.",
+" alguém que percebe o mundo com atenção e sensibilidade únicas.",
+" quem encontra aprendizado em cada relacionamento e experiência.",
+" alguém que mantém equilíbrio entre objetivos pessoais e relações.",
+" quem sabe que erros fazem parte do crescimento e aprendizado.",
+" alguém que transforma dúvidas em autoconhecimento e clareza interior.",
+" quem age com empatia e compaixão, mesmo diante de adversidades.",
+" alguém que valoriza momentos de introspecção e reflexão profunda.",
+" quem encontra motivação em desafios e superações pessoais.",
+" alguém que mantém esperança e foco mesmo em tempos difíceis.",
+" quem transforma pensamentos negativos em aprendizado e ação positiva.",
+" alguém que explora limites internos com coragem e inteligência.",
+" quem percebe detalhes sutis e os transforma em oportunidades valiosas.",
+" alguém que se desafia constantemente para evoluir emocionalmente.",
+" quem valoriza autenticidade e profundidade nas relações humanas.",
+" alguém que encontra clareza e propósito na própria introspecção.",
+" quem transforma experiências intensas em sabedoria e maturidade.",
+" alguém que mantém equilíbrio entre desejo, razão e intuição.",
+" quem enfrenta a vida de forma consciente e responsável.",
+" alguém que transforma medos em força e aprendizado constante.",
+" quem percebe a importância da paciência e da perseverança.",
+" alguém que busca crescer sem perder a essência e integridade.",
+" quem transforma desafios em oportunidades de autodescoberta.",
+" alguém que valoriza a honestidade consigo mesmo e com os outros.",
+" quem encontra aprendizado até nas situações mais inesperadas.",
+" alguém que mantém foco nos objetivos sem se perder nas distrações.",
+" quem transforma experiências negativas em aprendizado profundo.",
+" alguém que busca evolução constante, emocional e intelectual.",
+" quem valoriza tempo, reflexão e escolhas conscientes.",
+" alguém que transforma introspecção em força e autoconfiança.",
+" quem mantém empatia mesmo diante de comportamentos desafiadores.",
+" alguém que transforma energia emocional em motivação produtiva.",
+" quem reconhece seus limites e trabalha para superá-los com sabedoria.",
+" alguém que aprende com erros próprios e alheios de forma profunda.",
+" quem transforma momentos de dúvida em oportunidades de clareza.",
+" alguém que percebe o valor da paciência e da disciplina emocional.",
+" quem age de forma estratégica, mesmo em situações desafiadoras.",
+" alguém que transforma sonhos em ações concretas com foco e dedicação.",
+" quem encontra beleza no aprendizado constante e no crescimento pessoal.",
+" alguém que valoriza experiências significativas acima de prazeres superficiais.",
+" quem percebe padrões emocionais e aprende a lidar com eles.",
+" alguém que transforma fragilidade em força e resiliência.",
+" quem mantém equilíbrio emocional em situações de pressão intensa.",
+" alguém que transforma pensamentos e emoções em autoconhecimento.",
+" quem enfrenta a vida com coragem, inteligência e autenticidade.",
+" alguém que valoriza cada momento de aprendizado e crescimento.",
+" quem transforma experiências desafiadoras em sabedoria e maturidade.",
+" alguém que encontra motivação na introspecção e reflexão pessoal.",
+" quem combina desejo, razão e emoção de forma equilibrada e consciente.",
+" alguém que transforma cada escolha em oportunidade de evolução pessoal.",
+" quem mantém foco e clareza mesmo diante de turbulências emocionais.",
+" alguém que aprende a valorizar cada vitória, grande ou pequena.",
+" quem transforma sentimentos intensos em compreensão e ação sábia.",
+" alguém que enfrenta os próprios limites com coragem e estratégia.",
+" quem encontra aprendizado até nas situações mais complexas da vida.",
+" alguém que valoriza autenticidade, profundidade e sabedoria em cada ação.",
+" quem transforma cada desafio emocional em oportunidade de crescimento.",
+" alguém que mantém equilíbrio entre introspecção e ação no mundo real.",
+" quem percebe a importância da reflexão antes de agir.",
+" alguém que transforma experiências intensas em autoconhecimento profundo.",
+" quem aprende com os erros e transforma falhas em força interior.",
+" alguém que valoriza crescimento pessoal acima de aprovação e validação externa.",
+" quem enfrenta o desconhecido com coragem, curiosidade e inteligência.",
+" alguém que transforma desejos e emoções em aprendizado consciente.",
+" quem combina paixão, reflexão e autoconhecimento de forma equilibrada.",
+" alguém que mantém autenticidade e empatia em cada relação.",
+" alguem que disfruta o valor do silêncio, Calmaria e observação.",
+" alguém que transforma experiências e desafios em sabedoria duradoura.",
+" quem mantém equilíbrio entre ação, pensamento e sentimento profundo.",
+" alguém que aprende constantemente e se reinventa com cada experiência.",
+" quem valoriza evolução emocional, mental e espiritual de forma contínua.",
+" alguém que transforma intensidade emocional em clareza e poder pessoal.",
+" quem encara cada experiência com reflexão, coragem e autenticidade.",
+" alguém que percebe oportunidades escondidas em cada situação complexa.",
+" quem transforma desafios diários em aprendizado profundo e significativo.",
+" alguém que combina inteligência, emoção e ação de forma harmoniosa.",
+" quem transforma suas vulnerabilidades em força e autoconfiança.",
+" alguém que mantém autenticidade mesmo diante de pressões externas.",
+" quem transforma cada momento de dúvida em aprendizado e clareza.",
+" alguém que valoriza cada experiência intensa como fonte de crescimento.",
+" quem encontra equilíbrio entre desejos, objetivos e ética pessoal.",
+" alguém que transforma experiências complexas em autoconhecimento e sabedoria.",
+" quem encara desafios emocionais com coragem, inteligência e equilíbrio.",
+
+" alguém que carrega no peito a coragem de enfrentar as próprias dores, mas que ainda guarda um olhar sensível para os detalhes que quase ninguém percebe. Teu silêncio fala tanto quanto tuas palavras.",
+
+" um espírito inquieto que busca respostas além do óbvio. Mesmo quando finge estar distraído, tua mente constrói caminhos que poucos ousariam percorrer.",
+
+" intensidade disfarçada de calmaria. Quem te vê sereno não imagina a tempestade de pensamentos que te molda e te empurra para frente.",
+
+" uma alma que aprendeu a sorrir mesmo depois de cicatrizes profundas. Tua força não é barulho, é resistência silenciosa que só quem já caiu entende.",
+
+" alguém que sente mais do que mostra. Guardas no peito um oceano de emoções, mas revelas ao mundo apenas a maré que escolhes expor.",
+
+" luz e sombra ao mesmo tempo. Tens uma parte que se expõe sem medo e outra que prefere se esconder, como se estivesse sempre testando quem merece te ver por inteiro.",
+
+" um buscador constante, alguém que não se contenta com o raso. O que te move não é só a resposta, mas o próprio ato de procurar.",
+
+" a mistura rara de fragilidade e coragem. Sabes o que é cair, mas também sabes como se levantar, mesmo quando ninguém acredita mais em ti.",
+
+" um coração que ainda acredita, mesmo depois de tantas decepções. Tua maior prova de força é continuar apostando na vida apesar das falhas dela.",
+
+" intensidade disfarçada em gestos simples. Teu valor não está nas palavras que dizes, mas naquilo que consegues sentir em silêncio.",
+
+" alguém que transforma dor em aprendizado. O que para muitos seria fim, para ti é apenas mais um motivo para recomeçar.",
+
+" um reflexo de tudo o que já viveu. Em ti existe a criança que sonhava, o jovem que errou e o adulto que aprendeu a carregar o peso sem desistir.",
+
+" força escondida em dúvidas. Mesmo quando parece frágil, tua decisão de não desistir te torna mais forte do que imaginas.",
+
+" a soma de todas as escolhas que fizeste e das que ainda te esperam. Não és estático, és movimento, mesmo quando pensas estar parado.",
+
+" alguém que encontra beleza até no caos. Para ti, até a dor é um lembrete de que ainda estás vivo e sentindo profundamente.",
+
+" a calma depois da tempestade, mas também o trovão que anuncia mudanças. Não passas despercebido no coração de quem cruza teu caminho.",
+
+" um enigma que poucos decifram. Quem olha por fora não entende a profundidade do que carregas dentro.",
+
+" resistência feita de sonhos e quedas. Quanto mais a vida tenta te quebrar, mais aprendes a renascer das cinzas.",
+
+" uma alma que se importa, mesmo quando finge indiferença. Teu maior segredo é sentir demais e esconder para não parecer frágil.",
+
+" alguém que busca sentido nas pequenas coisas. Não precisas de grandes palcos para brilhar, porque tua essência já fala por si.",
+
+" inquietação pura. Enquanto outros se acomodam, tu vives em busca de algo maior, mesmo sem saber exatamente o que é.",
+
+" coragem vestida de simplicidade. Não precisas gritar quem és, porque tua presença já impõe respeito e verdade.",
+
+" um guardião da própria história. Tuas memórias são tua força, e tua maior luta é nunca esquecer quem foste ao longo do caminho.",
+
+" alguém que não nasceu para seguir padrões. Tens em ti a ousadia de escolher teu próprio rumo, mesmo quando parece impossível.",
+
+" intensidade e silêncio na mesma medida. Tua energia pode inspirar ou assustar, porque nem todos estão prontos para lidar contigo.",
+
+" feito de contrastes. Ao mesmo tempo que deseja paz, carrega dentro de si uma sede insaciável de mais vida.",
+
+" uma força que nasce do invisível. Poucos percebem tua batalha diária, mas é ela que te faz cada vez mais inteiro.",
+
+" alguém que já sentiu o peso da solidão, mas não deixou que ela definisse tua história. Transformaste o vazio em autoconhecimento.",
+
+" alguém que carrega em si marcas, mas também luz. És prova viva de que até o que dói pode ser combustível para seguir em frente.",
+
+" a mistura de sonho e realidade. Um ser que nunca deixou de acreditar que pode transformar o impossível em possível.",
+
+" alguém que sente tudo em silêncio, mas que por dentro carrega universos que ninguém imagina existir.",
+
+" uma pessoa que já sorriu para esconder dores que ninguém jamais notará.",
+
+" um coração forte que aprende a se levantar mesmo quando ninguém percebeu tua queda.",
+
+" alguém que já foi ferido por confiar demais, mas que nunca perdeu a capacidade de acreditar de novo.",
+
+" uma alma que procura refúgio em pequenos detalhes, porque sabe que eles salvam mais do que grandes promessas.",
+
+" uma pessoa que prefere sentir profundamente a viver na superfície, mesmo que doa mais.",
+
+" quem carrega saudades que não conta a ninguém, mas que moldam tua forma de olhar o mundo.",
+
+" alguém que dá força para todos, mas quase nunca encontra quem perceba tuas próprias batalhas.",
+
+" uma mente que não se cala, mesmo quando o mundo ao redor insiste em ruídos.",
+
+" quem aprendeu a ser forte não por escolha, mas porque a vida não deu outra saída.",
+
+" uma pessoa que valoriza gestos simples, porque sabe que neles se escondem verdades profundas.",
+
+" alguém que vive entre o desejo de ser lembrado e o medo de ser realmente visto.",
+
+" um ser que já perdeu muito, mas que guarda no peito a coragem de ainda esperar o melhor.",
+
+" quem sorri em público mas guarda lágrimas guardadas em memórias que ninguém conhece.",
+
+" uma alma inquieta que nunca se conforma em apenas existir, porque sabe que nasceu para sentir.",
+
+" alguém que se doa até quando ninguém pede, mesmo sabendo que muitas vezes não recebe de volta.",
+
+" uma pessoa que não fala tudo o que sente, mas deixa escapar verdades no olhar.",
+
+" alguém que conhece o sabor da solidão, mas que mesmo assim continua buscando conexões reais.",
+
+" uma alma que acredita que até a dor tem um propósito escondido, mesmo quando tudo parece sem sentido.",
+
+" um coração que insiste em amar, mesmo depois de ser quebrado mais de uma vez.",
+
+" alguém que esconde inseguranças atrás de forças que poucos sabem que são frágeis.",
+
+" uma pessoa que sente falta de coisas que nunca vai confessar em voz alta.",
+
+" quem já pensou em desistir, mas sempre encontra um motivo secreto para continuar.",
+
+" alguém que busca respostas nos outros, mas que no fundo sempre soube que a chave estava em si mesmo.",
+
+" um ser que entende a vida pelo avesso, vendo beleza até no que machuca.",
+
+" alguém que já foi quebrado, mas que hoje carrega as cicatrizes como medalhas escondidas.",
+
+" quem guarda segredos que nunca contou, mas que se revelam nos teus silêncios mais profundos.",
+
+" uma pessoa que parece forte demais, mas que por dentro só deseja alguém que a entenda sem julgamentos.",
+
+" alguém que sabe sorrir de verdade apenas quando sente que foi visto por inteiro.",
+
+" uma alma que já viveu noites pesadas demais, mas que sempre encontrou um jeito de amanhecer.",
+
+"alguém que aprendeu cedo que nem toda dor se mostra, mas que ainda assim consegue transformar silêncio em força.",
+
+  "alguém que observa mais do que fala, porque entende que os detalhes revelam mais do que as palavras.",
+
+  "alguém que já se sentiu sozinho em meio a muitos, mas que aprendeu a valorizar quem fica de verdade.",
+
+  "alguém que se acostumou a esconder fraquezas, mas que por dentro só deseja ser compreendido sem explicações.",
+
+  "alguém que já percebeu que o tempo cura quase tudo, menos aquilo que nunca teve chance de ser vivido.",
+
+  "alguém que valoriza quem escuta, porque sabe como é falar e não ser ouvido.",
+
+  "alguém que já aprendeu que a saudade pesa mais quando não há como voltar.",
+
+  "alguém que se refaz em silêncio, porque entendeu que nem todos suportam ver as tuas quedas.",
+
+  "alguém que guarda lembranças como tesouros, mesmo que algumas ainda doam quando voltam.",
+
+  "alguém que acredita mais nos gestos do que nas promessas, porque já viu palavras se perderem no vento.",
+
+  "alguém que carrega marcas que não se veem, mas que te moldaram mais do que qualquer vitória.",
+
+  "alguém que prefere a verdade dura à mentira bonita, porque já foi enganado demais.",
+
+  "alguém que já entendeu que a vida nem sempre recompensa os bons, mas ainda assim escolhe ser justo.",
+
+  "alguém que já percebeu que coragem não é ausência de medo, mas sim avançar mesmo tremendo.",
+
+  "alguém que aprendeu que o coração tem memória, mesmo quando a mente tenta esquecer.",
+
+  "alguém que procura sentido nas coisas pequenas, porque sabe que nelas mora a essência da vida.",
+
+  "alguém que já notou que os sorrisos mais bonitos escondem histórias mais duras.",
+
+  "alguém que se reconhece no que perdeu tanto quanto no que conquistou.",
+
+  "alguém que já percebeu que o silêncio muitas vezes fala mais do que qualquer discurso.",
+
+  "alguém que entende que ser forte não é não chorar, mas sim seguir depois da lágrima.",
+
+  "alguém que acredita que cada pessoa carrega um segredo que a transformou em quem é hoje.",
+
+  "alguém que sabe que a solidão pode ser cruel, mas também pode ser um lugar de reencontro contigo mesmo.",
+
+  "alguém que já descobriu que felicidade não é constante, mas são instantes que precisam ser guardados.",
+
+  "alguém que aprendeu que esperar pode ser doloroso, mas precipitar-se dói ainda mais.",
+
+  "alguém que sabe que nem todo adeus foi dito em voz alta.",
+
+  "alguém que compreendeu que as maiores batalhas não são contra o mundo, mas contra si mesmo.",
+
+  "alguém que já percebeu que algumas respostas nunca chegam, e isso também é resposta.",
+
+  "alguém que entende que o valor de uma pessoa não está no que ela mostra, mas no que ela não deixa morrer por dentro.",
+
+  "alguém que já aprendeu que o perdão nem sempre reconcilia, mas sempre liberta.",
+
+  "alguém que sabe que o olhar muitas vezes revela mais do que uma vida inteira de palavras.",
+
+  "alguém que descobriu que não é o tempo que cura, mas o que fazemos com ele.",
+
+  "alguém que já percebeu que não existe fim completo, sempre sobra um pedaço que fica em nós.",
+
+  "alguém que entende que a coragem mais rara é ser você mesmo em um mundo cheio de máscaras.",
+
+  "alguém que aprendeu que nem toda vitória vale a paz que custa.",
+
+  "alguém que sabe que os maiores encontros são aqueles que mudam a forma como nos vemos.",
+
+  "alguém que compreendeu que crescer é aprender a lidar com coisas que nunca imaginou suportar.",
+
+  " é alguém que já entendeu que o que mais dói não é perder alguém, mas perder-se tentando segurar o que acabou.",
+
+  " é alguém que sabe que ser lembrado é mais importante do que ser conhecido.",
+
+   "alguém que reconhece que o valor de uma vida não está na quantidade de dias, mas no que se faz dentro deles."
+
+
+  ];
+const sorteado = resultados[Math.floor(Math.random() * resultados.length)]; 
+
+ localStorage.setItem("resultadoSalvo", sorteado);
+
+ window.location.href = "index.html_result.tual.html";
+}
+
+
+    
+</script>
+
+
+
+
+
+
+
+
+  <style>
+
+body {
+  background:linear-gradient( #0e1e3e,#0b0b64);
+      color: #eee;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 2rem;
+      margin: 0 auto;
+    }
+    
+    .pergunta {
+        background:linear-gradient(#154597,#908017,#104348);
+      border: 1px solid #000000;
+      border-radius: 15px;
+      padding: 0.1rem;
+      box-shadow: 0 0 10px #000;
+      transition: transform 0.2s;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+          margin-bottom: 5px;
+          text-align: center;
+          
+   
+    }
+    .pergunta:hover {
+      transform: scale(1.01);
+      border-color: #fff700;
+    }
+    h2 {
+      color: #00fff2;
+    }
+
+    .opcao {
+      background-color:  #160202;
+      border: 1px solid #0e79a3;
+      border-radius: 7px;
+      padding: 8px 4px;
+      margin-top: 0.4rem;
+      cursor: pointer;
+      transition: all 0.4s;
+    }
+    .opcao:hover {
+      background-color:#121622
+    }
+    .opcao.selecionada {
+        border-color: #e0b700;
+          background:linear-gradient(#0c3a9d,#332424,#b09f0a);
+           }
+    
+    .marca {
+      text-align: center;
+      margin-top: 3rem;
+      
+      text-align: center;
+          margin-top: 40px;
+          font-size: 13px;
+          color: #fff306;
+
+    }
+
+    .container {
+          max-width: 550px;
+          margin: 0 auto;
+          background:linear-gradient(#011d24,#9a7c06,#14263f);
+          border-radius: 45px;
+          padding: 15px;
+          box-shadow: 0 0 20px rgba(116, 112, 9, 0.1);
+          animation: aparecer 0.8s ease-in-out;
+          font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif ;
+          
+        }
+    
+        .titulo {
+            background:linear-gradient(#042f48,#d3bf05ea,#09245e);
+          margin-bottom: 15px;
+          text-align: center;
+          border-radius: 15px;
+          text-align: center;
+          font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif, Tahoma;
+          font-size: 13px;
+          color: #000;
+          
+            }
+    
+        
+    
+        button {
+            margin-top: 20px;
+          padding: 12px 30px;
+          background: linear-gradient(90deg,#031b27, #00d0ff, #070c1c); 
+          color: #000000;
+          font-weight: bold;
+          border: none;
+          border-radius: 8px;
+          border: #00d0ff;
+          cursor: pointer;
+          transition: 0.3s;
+          text-align: center;
+font-family: system-ui, 'Segoe UI',  'Open Sans', 'Helvetica Neue', sans-serif;          
+          
+        }
+        button:hover{
+            background: linear-gradient(#013642,#d8c409, #042730);
+          border: 1px solid #eeb702;
+
+        }
+    
+        
+        
+        #botaoGerar {
+          margin-top: 20px;
+          padding: 12px 30px;
+          background: linear-gradient(90deg,#292b2c, #68d5c1, #011038); 
+          color: #fff;
+          font-weight: bold;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: 0.3s;
+
+          
+        }
+
+        p{
+   text-align: center;
+   font-size: 15PX;
+   font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+       
+
+    
+        #botaoGerar:hover {
+          background: linear-gradient(#1a94b9,#332424,#9c8d01);
+          border: 1px solid #c09300;
+        }
+    
+        @keyframes aparecer {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+   
+
+  </style>
+</body>
+</html>
